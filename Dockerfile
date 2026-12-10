@@ -27,7 +27,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 # All variants run unprivileged: userspace WireGuard needs no TUN device,
 # no capabilities and no port below 1024.
 
-FROM alpine:3.24 AS alpine
+FROM alpine:3.25 AS alpine
 COPY --from=build /out/wg-gateway /usr/local/bin/wg-gateway
 COPY LICENSE THIRD_PARTY_NOTICES.txt /licenses/
 USER 65532:65532
